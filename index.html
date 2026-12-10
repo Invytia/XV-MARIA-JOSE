@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis XV Años - María José</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Pinyon+Script&family=Montserrat:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-pearl:#FCF4F6;
+  --deep:#2A2145;        /* violeta crepuscular */
+  --deep-light:#443569;
+  --rose:#B5657B;        /* rosa Aurora */
+  --gold:#C9A24B;
+  --text-dark:#2B2236;
+  --text-muted:#6B5B75;
+  --black-theme:#181230;
+  --soft:#E9C6D3;
+  --ease:cubic-bezier(0.25,1,0.5,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body,html{width:100%;font-family:'Montserrat',sans-serif;background:var(--bg-pearl);color:var(--text-dark);overflow-x:hidden;scroll-behavior:smooth}
+
+/* Música */
+.sticky-music-btn{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:var(--deep);border-radius:50%;display:flex;justify-content:center;align-items:center;box-shadow:0 10px 25px rgba(42,33,69,.4);z-index:2000;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(20px) scale(.9);transition:all .6s var(--ease);border:1px solid var(--gold);outline:none}
+body.content-active .sticky-music-btn{opacity:1;visibility:visible;transform:none}
+.sticky-music-btn:hover{transform:scale(1.1);background:var(--deep-light)}
+.sticky-music-btn svg{width:18px;height:18px;fill:#fff}
+
+/* Sobre */
+#envelope-screen{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,#4a3a72 0%,var(--deep) 55%,#171030 100%);z-index:1000;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity 1.2s ease-in-out,visibility 1.2s}
+#envelope-screen::before{content:'';position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 160px 60px,#fff,transparent),radial-gradient(1px 1px at 230px 190px,rgba(255,255,255,.6),transparent);background-size:260px 260px;opacity:.6;animation:starry 4s infinite alternate ease-in-out}
+#envelope-screen.fade-out{opacity:0;visibility:hidden;pointer-events:none}
+.envelope-text-container{text-align:center;margin-bottom:50px;animation:floatText 4s ease-in-out infinite;position:relative;z-index:10}
+.env-tag{font-family:'Cinzel',serif;font-size:14px;letter-spacing:8px;text-transform:uppercase;color:#fff;font-weight:500}
+.env-title{font-family:'Pinyon Script',cursive;font-size:85px;color:#fff;line-height:1.2;margin-top:5px}
+.envelope-wrapper{position:relative;cursor:pointer;transition:transform .6s var(--ease);z-index:10}
+.envelope-wrapper:hover{transform:translateY(-8px)}
+.envelope{position:relative;width:320px;height:210px;background:#fff;border-radius:2px;box-shadow:0 15px 35px rgba(0,0,0,.3)}
+.envelope::before{content:'';position:absolute;top:0;right:0;border-right:160px solid #FBF1F4;border-top:105px solid transparent;border-bottom:105px solid #FBF1F4;z-index:2}
+.envelope::after{content:'';position:absolute;top:0;left:0;border-left:160px solid #F6E6EC;border-top:105px solid transparent;border-bottom:105px solid #F6E6EC;z-index:2}
+.front-flap{position:absolute;top:0;left:0;border-left:160px solid transparent;border-right:160px solid transparent;border-top:115px solid #EBD3DC;transform-origin:top;transition:transform .9s var(--ease);z-index:4;filter:drop-shadow(0 4px 6px rgba(0,0,0,.08))}
+.envelope-wrapper.open .front-flap{transform:rotateX(180deg);z-index:1}
+.wax-seal{position:absolute;top:90px;left:50%;transform:translateX(-50%);width:45px;height:45px;background:var(--gold);border-radius:50%;z-index:5;box-shadow:inset 0 2px 4px rgba(255,255,255,.4),0 4px 15px rgba(0,0,0,.35);transition:opacity .5s ease .1s,transform .5s ease}
+.envelope-wrapper.open .wax-seal{opacity:0;transform:translateX(-50%) scale(.5);pointer-events:none}
+.hint-text{text-align:center;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:4px;color:var(--deep);margin-top:40px;animation:pulse 2.5s infinite;background:rgba(255,255,255,.8);padding:5px 15px;border-radius:20px;position:relative;z-index:10}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes floatText{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* Destellos */
+.sparkle-container{position:relative;display:inline-block}
+.sparkle{position:absolute;width:20px;height:20px;background:url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C12 5.5 16.5 10 22 10C16.5 10 12 14.5 12 20C12 14.5 7.5 10 2 10C7.5 10 12 5.5 12 0Z" fill="%23C9A24B"/></svg>') center/contain no-repeat;animation:twinkle 2s infinite ease-in-out;pointer-events:none;z-index:10}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.9;transform:scale(1.2) rotate(90deg)}}
+
+/* Contenido */
+#main-invitation{display:none;width:100%;flex-direction:column;align-items:center;opacity:0;animation:fadeInMain 2s forwards .3s}
+body.content-active #main-invitation{display:flex}
+@keyframes fadeInMain{to{opacity:1}}
+.anim-element{opacity:0;transition:all 1.2s var(--ease);position:relative;z-index:2}
+.anim-fade-up{transform:translateY(40px)}
+.anim-zoom{transform:scale(.92)}
+.anim-fade-up.in-view,.anim-zoom.in-view{opacity:1;transform:none}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.25s}.delay-3{transition-delay:.4s}.delay-4{transition-delay:.55s}
+
+.section-block{width:100%;padding:110px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+.bg-pearl{background:var(--bg-pearl)}
+.bg-navy{background:var(--deep);color:#fff}
+.bg-black{background:var(--black-theme);color:#fff}
+.bg-navy::before,.bg-navy::after,.bg-black::before,.bg-black::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1}
+.bg-navy::before,.bg-black::before{background-image:radial-gradient(1.5px 1.5px at 20px 30px,rgba(255,255,255,.9),transparent),radial-gradient(1px 1px at 60px 80px,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 120px 40px,#fff,transparent),radial-gradient(1px 1px at 180px 150px,rgba(255,255,255,.6),transparent),radial-gradient(1.5px 1.5px at 260px 90px,rgba(255,255,255,.9),transparent),radial-gradient(1px 1px at 320px 170px,rgba(255,255,255,.8),transparent);background-size:350px 350px;animation:starry 4s infinite alternate ease-in-out;opacity:.6}
+.bg-navy::after,.bg-black::after{background-image:radial-gradient(1px 1px at 40px 160px,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 140px 240px,#fff,transparent),radial-gradient(1.5px 1.5px at 240px 50px,rgba(255,255,255,.9),transparent),radial-gradient(1px 1px at 290px 200px,rgba(255,255,255,.5),transparent),radial-gradient(1.5px 1.5px at 340px 280px,rgba(255,255,255,.8),transparent);background-size:400px 400px;animation:starry 6s infinite alternate-reverse ease-in-out;opacity:.5}
+@keyframes starry{0%{opacity:.2;transform:scale(1)}100%{opacity:.9;transform:scale(1.05)}}
+.bg-navy .info-title,.bg-black .info-title,.bg-navy .tag-line,.bg-black .tag-line{color:var(--soft)}
+.bg-navy .info-data,.bg-black .info-data{color:#fff}
+.bg-navy .body-serif,.bg-black .body-serif{color:#D9CCE6}
+
+.tag-line{font-family:'Cinzel',serif;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:var(--rose);margin-bottom:25px;font-weight:600}
+.title-script{font-family:'Pinyon Script',cursive;font-size:84px;color:var(--text-dark);margin-bottom:20px;line-height:1.1;font-weight:400}
+.body-serif{font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.6;color:var(--text-muted);font-style:italic;max-width:600px;padding:0 15px}
+.info-title{font-family:'Cinzel',serif;font-size:14px;letter-spacing:3px;line-height:1.4;text-transform:uppercase;color:var(--rose);margin-bottom:12px;font-weight:600}
+.info-data{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--text-dark);margin-bottom:5px;font-weight:500;line-height:1.3}
+.info-data-script{font-family:'Pinyon Script',cursive;font-size:46px;color:var(--text-dark);margin-bottom:8px;line-height:1.3}
+.section-icon{width:34px;height:34px;margin-bottom:18px;stroke:var(--rose);fill:none;stroke-width:1.4;position:relative;z-index:2}
+.bg-navy .section-icon,.bg-black .section-icon{stroke:var(--gold)}
+
+/* Hero con XV */
+
+.btn-solid{display:inline-block;background:var(--deep);color:#fff;padding:17px 35px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;border-radius:2px;transition:all .4s ease;margin-top:30px;position:relative;z-index:5}
+.btn-solid:hover{background:var(--deep-light);transform:translateY(-3px);box-shadow:0 10px 20px rgba(42,33,69,.25)}
+.bg-navy .btn-solid,.bg-black .btn-solid{background:#fff;color:var(--deep)}
+.bg-navy .btn-solid:hover,.bg-black .btn-solid:hover{background:#F6E6EC}
+
+/* Calendario */
+.calendar-wrapper{width:100%;max-width:340px;margin:40px auto;padding:35px 25px;background:#fff;border-radius:2px;box-shadow:0 15px 45px rgba(0,0,0,.25)}
+.calendar-month{font-family:'Cinzel',serif;font-size:20px;color:var(--deep);text-transform:uppercase;letter-spacing:4px;margin-bottom:30px;font-weight:600}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;width:100%}
+.cal-header{font-size:clamp(10px,3vw,12px);font-weight:500;color:var(--rose);padding-bottom:12px}
+.cal-day{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,4.5vw,20px);color:var(--text-dark);display:flex;justify-content:center;align-items:center;aspect-ratio:1}
+.cal-day.active{background:var(--rose);color:#fff;border-radius:50%;font-weight:500;box-shadow:0 4px 12px rgba(181,101,123,.45)}
+
+/* Cuenta atrás */
+.countdown-wrapper{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;width:100%;max-width:420px;margin:10px auto 20px}
+.countdown-item{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(201,162,75,.5);border-radius:2px;padding:14px 10px;min-width:68px}
+.countdown-number{font-family:'Cinzel',serif;font-size:30px;font-weight:600;color:#fff;line-height:1}
+.countdown-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--soft);margin-top:8px}
+
+/* Itinerario */
+.it-item .info-data{margin-bottom:0}
+.it-item .body-serif{font-size:26px}
+
+/* Mapas */
+.loc-block{width:100%;display:flex;flex-direction:column;align-items:center}
+.loc-block + .loc-block{margin-top:90px}
+.addr{font-size:14px;margin:12px 0 0;color:var(--text-muted);max-width:420px;line-height:1.6}
+.map-box{width:100%;max-width:550px;height:320px;margin:30px auto 0;overflow:hidden;border-radius:2px;box-shadow:0 15px 40px rgba(0,0,0,.1);position:relative;z-index:2}
+.map-box iframe{width:100%;height:100%;border:none}
+
+/* RSVP */
+.form-group{width:100%;max-width:400px;margin:0 auto 20px;position:relative;z-index:2}
+.input-line{width:100%;padding:18px 0;background:transparent;border:none;border-bottom:1px solid rgba(0,0,0,.18);color:var(--text-dark);font-family:'Montserrat',sans-serif;font-size:15px;outline:none;text-align:center;transition:border-color .4s;border-radius:0}
+.input-line:focus{border-bottom-color:var(--rose)}
+.input-line::placeholder{color:#9A8BA6}
+textarea.input-line{resize:vertical;min-height:90px}
+select.input-line{appearance:none;-webkit-appearance:none;text-align-last:center;cursor:pointer}
+
+.ticket-card{width:100%;max-width:380px;margin:30px auto;background:#fff;padding:50px 25px;position:relative;text-align:center;border-radius:2px;box-shadow:0 15px 40px rgba(0,0,0,.07);border:1px solid rgba(201,162,75,.4);z-index:2}
+.ticket-card::before,.ticket-card::after{content:'';position:absolute;top:60%;transform:translateY(-50%);width:24px;height:24px;background:var(--bg-pearl);border-radius:50%}
+.ticket-card::before{left:-12px}.ticket-card::after{right:-12px}
+
+.invytia-footer{width:100%;padding:40px 20px 80px;text-align:center;background:var(--black-theme);position:relative;z-index:2}
+.invytia-footer-text{font-size:10px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--soft);opacity:.8}
+
+/* Destellos flotantes */
+#global-sparkles{position:fixed;inset:0;pointer-events:none;z-index:1500;overflow:hidden}
+.float-sparkle{position:absolute;bottom:-30px;width:10px;height:10px;background:url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C12 5.5 16.5 10 22 10C16.5 10 12 14.5 12 20C12 14.5 7.5 10 2 10C7.5 10 12 5.5 12 0Z" fill="%23C9A24B"/></svg>') center/contain no-repeat;opacity:0;animation:floatUp ease-in-out infinite}
+@keyframes floatUp{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}10%{opacity:.85}50%{transform:translate(20px,-50vh) scale(1) rotate(180deg)}90%{opacity:.6}100%{opacity:0;transform:translate(-15px,-100vh) scale(.5) rotate(360deg)}}
+
+
+/* ===== Efectos y animaciones v2 ===== */
+.anim-blur{filter:blur(14px);transform:translateY(24px) scale(.96)}
+.anim-left{transform:translateX(-60px)}
+.anim-right{transform:translateX(60px)}
+.anim-element.in-view{opacity:1;transform:none;filter:none}
+.info-title.anim-element{letter-spacing:.5px}
+.info-title.anim-element.in-view{letter-spacing:3px;transition-duration:1.8s}
+@keyframes bob{50%{translate:0 -6px}}
+.section-icon{animation:bob 4s ease-in-out infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.shimmer-text{background:linear-gradient(100deg,var(--text-dark) 0%,var(--rose) 30%,var(--gold) 50%,var(--rose) 70%,var(--text-dark) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+.shimmer-light,.bg-navy .shimmer-light{background:linear-gradient(100deg,#fff 0%,#fff 35%,var(--gold) 50%,#fff 65%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));z-index:2500}
+.envelope-wrapper::before{content:'';position:absolute;inset:-60px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.4),transparent 65%);z-index:-1;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.15);opacity:.6}}
+.btn-solid{overflow:hidden}
+.btn-solid::after{content:'';position:absolute;top:0;left:-120%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 4.5s infinite}
+@keyframes shine{0%,55%{left:-120%}100%{left:170%}}
+.cal-day.active{animation:dayPulse 2.2s infinite}
+@keyframes dayPulse{0%{box-shadow:0 0 0 0 rgba(181,101,123,.55)}70%,100%{box-shadow:0 0 0 14px rgba(181,101,123,0)}}
+.countdown-item{animation:cdGlow 3s ease-in-out infinite}
+@keyframes cdGlow{50%{border-color:rgba(201,162,75,.95);box-shadow:0 0 18px rgba(201,162,75,.25)}}
+.countdown-number.pop{animation:pop .4s ease}
+@keyframes pop{40%{transform:scale(1.25);color:var(--gold)}}
+
+/* Hero */
+.hero{min-height:100vh;justify-content:center;padding-bottom:120px;background:radial-gradient(ellipse at 50% 0%,#FFE6EE 0%,var(--bg-pearl) 65%)}
+.hero-glow{position:absolute;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.hero-glow.g1{width:380px;height:380px;top:-90px;left:-110px;background:rgba(246,160,190,.55)}
+.hero-glow.g2{width:420px;height:420px;bottom:-110px;right:-130px;background:rgba(140,165,235,.45);animation-delay:-5s}
+@keyframes drift{to{transform:translate(50px,40px) scale(1.15)}}
+.xv-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,calc(-50% + var(--py,0px)));font-family:'Cinzel',serif;font-weight:600;font-size:min(78vw,520px);line-height:1;letter-spacing:-.04em;background:linear-gradient(160deg,var(--rose),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.17;z-index:0;pointer-events:none;user-select:none;white-space:nowrap;animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{scale:1.05;opacity:.24}}
+#petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.petal{position:absolute;top:-30px;background:linear-gradient(135deg,#FBCFDD,#F2A0BC);border-radius:0 100% 0 100%;box-shadow:inset -2px -2px 4px rgba(181,101,123,.25);animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,0,0) rotate(0)}33%{transform:translate3d(calc(var(--dx)*-.4),35vh,0) rotate(160deg)}66%{transform:translate3d(var(--dx),75vh,0) rotate(330deg)}100%{transform:translate3d(calc(var(--dx)*.3),115vh,0) rotate(540deg)}}
+.hero-crown{width:58px;height:58px;stroke:var(--gold);fill:rgba(201,162,75,.18);stroke-width:1.1;filter:drop-shadow(0 0 10px rgba(201,162,75,.65))}
+.hero-tag{display:flex;align-items:center;gap:16px}
+.hl{width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.hl.r{transform:scaleX(-1)}
+.hero .title-script{font-size:clamp(70px,22vw,120px);filter:drop-shadow(0 6px 14px rgba(181,101,123,.18))}
+.hero-date{font-family:'Cinzel',serif;font-size:15px;letter-spacing:6px;color:var(--rose);text-transform:uppercase;margin:4px 0 26px}
+.scroll-hint{position:absolute!important;bottom:26px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--rose)}
+.scroll-hint i{width:10px;height:10px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);rotate:45deg;animation:chev 1.8s infinite}
+@keyframes chev{0%{translate:0 -4px;opacity:0}50%{opacity:1}100%{translate:0 6px;opacity:0}}
+
+/* Itinerario */
+.it-item{margin-top:46px}
+.it-item .body-serif{margin:0 auto}
+.it-icon{width:66px;height:66px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;background:rgba(201,162,75,.1);position:relative;box-shadow:0 0 0 6px rgba(201,162,75,.07)}
+.it-icon::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(201,162,75,.55);animation:ring 3s ease-out infinite}
+@keyframes ring{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.4);opacity:0}}
+.it-icon svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+@media(max-width:400px){
+  .env-title{font-size:65px}.title-script{font-size:66px}
+  .section-block{padding:80px 15px}
+  .info-data{font-size:28px}.info-data-script{font-size:38px}
+  .map-box{height:260px}
+  .envelope{width:300px;height:195px}
+  .envelope::before,.envelope::after{border-left-width:150px;border-right-width:150px;border-top-width:97px;border-bottom-width:97px}
+  .front-flap{border-left-width:150px;border-right-width:150px;border-top-width:105px}
+  .countdown-item{min-width:58px;padding:10px 8px}.countdown-number{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<audio id="bg-music" src="assets/song.mp3" loop></audio>
+<div id="global-sparkles"></div>
+<div id="progress"></div>
+
+<button id="music-btn" class="sticky-music-btn" onclick="toggleMusic()" aria-label="Controlar música">
+  <svg id="music-icon-play" style="display:none;" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  <svg id="music-icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+</button>
+
+<!-- SOBRE -->
+<div id="envelope-screen">
+  <div class="envelope-text-container">
+    <div class="env-tag">Mis XV Años</div>
+    <h1 class="env-title shimmer-light">María José</h1>
+  </div>
+  <div class="envelope-wrapper" onclick="openEnvelope()">
+    <div class="front-flap"></div>
+    <div class="wax-seal"></div>
+    <div class="envelope"></div>
+  </div>
+  <div class="hint-text">Tocar para abrir</div>
+</div>
+
+<main id="main-invitation">
+
+  <!-- Portada -->
+  <section class="section-block bg-pearl hero">
+    <div class="hero-glow g1"></div><div class="hero-glow g2"></div>
+    <div class="xv-watermark" aria-hidden="true">XV</div>
+    <div id="petals" aria-hidden="true"></div>
+
+    <svg class="section-icon hero-crown anim-element anim-blur delay-1" viewBox="0 0 24 24"><path d="M3 18l2-9 4.5 4L12 6l2.5 7L19 9l2 9z M4 21h16" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="anim-element anim-blur delay-2 tag-line hero-tag"><span class="hl"></span>Mis XV Años<span class="hl r"></span>
+      <div class="sparkle" style="top:-12px;right:-6px"></div>
+      <div class="sparkle" style="bottom:-8px;left:-6px;animation-delay:1s"></div>
+    </div>
+    <h1 class="anim-element anim-blur delay-3 title-script shimmer-text">María José</h1>
+    <div class="anim-element anim-fade-up delay-4 hero-date">22 · Enero · 2027</div>
+    <p class="anim-element anim-fade-up delay-4 body-serif">
+      "Cumplo quince y quiero celebrarlo contigo. ¡No faltes! Quince años, mil sueños y una noche para recordar."
+    </p>
+    <div class="scroll-hint anim-element anim-blur delay-4"><span>Desliza</span><i></i></div>
+  </section>
+
+  <!-- Fecha -->
+  <section class="section-block bg-navy">
+    <svg class="section-icon anim-element anim-zoom delay-1" viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 6h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="anim-element anim-fade-up delay-1 info-title sparkle-container">Será un honor contar con tu presencia el
+      <div class="sparkle" style="top:-5px;left:-25px"></div>
+    </div>
+    <div class="anim-element anim-fade-up delay-2 info-data shimmer-light" style="font-size:40px">22 de Enero</div>
+    <div class="anim-element anim-fade-up delay-3 info-data" style="font-size:24px;color:var(--soft);letter-spacing:2px">2027</div>
+
+    <div class="anim-element anim-zoom delay-4 calendar-wrapper">
+      <div class="calendar-month">Enero</div>
+      <div class="calendar-grid">
+        <div class="cal-header">D</div><div class="cal-header">L</div><div class="cal-header">M</div><div class="cal-header">M</div><div class="cal-header">J</div><div class="cal-header">V</div><div class="cal-header">S</div>
+        <!-- Enero 2027 inicia en viernes -->
+        <div></div><div></div><div></div><div></div><div></div><div class="cal-day">1</div><div class="cal-day">2</div>
+        <div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div><div class="cal-day">7</div><div class="cal-day">8</div><div class="cal-day">9</div>
+        <div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div><div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div>
+        <div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div><div class="cal-day">21</div><div class="cal-day active">22</div><div class="cal-day">23</div>
+        <div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div><div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div>
+        <div class="cal-day">31</div>
+      </div>
+    </div>
+
+    <div class="anim-element anim-fade-up delay-4 info-title sparkle-container" style="margin-top:10px">Cuenta Atrás
+      <div class="sparkle" style="top:-8px;right:-20px"></div>
+    </div>
+    <div id="countdown" class="anim-element anim-zoom delay-4 countdown-wrapper">
+      <div class="countdown-item"><div class="countdown-number" id="cd-days">00</div><div class="countdown-label">Días</div></div>
+      <div class="countdown-item"><div class="countdown-number" id="cd-hours">00</div><div class="countdown-label">Hrs</div></div>
+      <div class="countdown-item"><div class="countdown-number" id="cd-minutes">00</div><div class="countdown-label">Min</div></div>
+      <div class="countdown-item"><div class="countdown-number" id="cd-seconds">00</div><div class="countdown-label">Seg</div></div>
+    </div>
+
+    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+de+Mar%C3%ADa+Jos%C3%A9&dates=20270123T010000Z/20270123T090000Z&details=Celebremos+juntos+este+d%C3%ADa+tan+especial&location=Salones+Palazzios+Videmar%2C+Manuel+Gonz%C3%A1lez+71%2C+Ex+Hip%C3%B3dromo+de+Peralvillo%2C+CDMX" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Agendar Evento</a>
+  </section>
+
+  <!-- Padres -->
+  <section class="section-block bg-pearl">
+    <svg class="section-icon anim-element anim-zoom delay-1" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C0.3 8.4 2 4.8 5.4 4.2 7.6 3.8 9.8 5 12 7.8 14.2 5 16.4 3.8 18.6 4.2 22 4.8 23.7 8.4 22 11.8 19.5 16.4 12 21 12 21z" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="anim-element anim-fade-up delay-1 info-title sparkle-container">Con el amor de mis padres
+      <div class="sparkle" style="top:-10px;right:-15px"></div>
+    </div>
+    <div class="anim-element anim-blur delay-2 info-data-script shimmer-text">Jazmin Casas</div>
+    <div class="anim-element anim-fade-up delay-3" style="font-family:'Cinzel',serif;font-size:20px;color:var(--gold);margin:15px 0">&amp;</div>
+    <div class="anim-element anim-blur delay-3 info-data-script shimmer-text">Andrés García</div>
+  </section>
+
+  <!-- Itinerario -->
+  <section class="section-block bg-navy">
+    <svg class="section-icon anim-element anim-zoom delay-1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="anim-element anim-fade-up delay-1 info-title sparkle-container">Itinerario
+      <div class="sparkle" style="top:-10px;right:-20px"></div>
+    </div>
+
+    <div class="it-item anim-element anim-left delay-2"><div class="it-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M10 3.5h4M12 6l5.5 4v11h-11V10zM10 21v-4.5a2 2 0 014 0V21"/></svg></div><div class="info-data">7:00 p.m.</div><div class="body-serif">Misa de Acción de Gracias</div></div>
+    <div class="it-item anim-element anim-right delay-2"><div class="it-icon"><svg viewBox="0 0 24 24"><path d="M7 3h10l-.8 6.5a4.2 4.2 0 01-8.4 0zM12 13.7V20M8.5 21h7"/></svg></div><div class="info-data">8:30 p.m.</div><div class="body-serif">Recepción</div></div>
+    <div class="it-item anim-element anim-left delay-2"><div class="it-icon"><svg viewBox="0 0 24 24"><path d="M3 18l2-9 4.5 4L12 6l2.5 7L19 9l2 9zM4 21h16"/></svg></div><div class="info-data">9:10 p.m.</div><div class="body-serif">Baile de la Quinceañera</div></div>
+    <div class="it-item anim-element anim-right delay-2"><div class="it-icon"><svg viewBox="0 0 24 24"><path d="M6 3v6a3 3 0 006 0V3M9 3v18M17 21V3c-2.5 1.5-3.5 4.5-3.5 8H17"/></svg></div><div class="info-data">10:00 p.m.</div><div class="body-serif">Cena</div></div>
+    <div class="it-item anim-element anim-left delay-2"><div class="it-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 2v4M5 13h14M12 6c-3 3-3 11 0 14M12 6c3 3 3 11 0 14M7 8.5c3 1.5 7 1.5 10 0M7 17.5c3-1.5 7-1.5 10 0"/></svg></div><div class="info-data">11:00 p.m.</div><div class="body-serif">Baile</div></div>
+    <div class="it-item anim-element anim-right delay-2"><div class="it-icon"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5zM17 3v3M15.5 4.5h3"/></svg></div><div class="info-data">3:00 a.m.</div><div class="body-serif">Fin del evento</div></div>
+  </section>
+
+  <!-- Ubicaciones -->
+  <section class="section-block bg-pearl">
+    <svg class="section-icon anim-element anim-zoom delay-1" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.9-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.1-6.5 11-6.5 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3"/></svg>
+
+    <div class="loc-block">
+      <div class="anim-element anim-fade-up delay-1 info-title sparkle-container">Ceremonia Religiosa · 7:00 p.m.
+        <div class="sparkle" style="top:-8px;left:-25px"></div>
+      </div>
+      <div class="anim-element anim-fade-up delay-2 info-data">Parroquia de María Auxiliadora</div>
+      <div class="anim-element anim-fade-up delay-3 addr">Colegio Salesiano #61, Anáhuac I Secc, Miguel Hidalgo, 11320 Ciudad de México, CDMX</div>
+      <div class="anim-element anim-zoom delay-4 map-box">
+        <iframe src="https://maps.google.com/maps?q=Parroquia%20de%20Mar%C3%ADa%20Auxiliadora%2C%20Colegio%20Salesiano%2061%2C%20An%C3%A1huac%20I%20Secc%2C%20Miguel%20Hidalgo%2C%2011320%20CDMX&output=embed" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Parroquia%20de%20Mar%C3%ADa%20Auxiliadora%2C%20Colegio%20Salesiano%2061%2C%20An%C3%A1huac%20I%20Secc%2C%20Miguel%20Hidalgo%2C%2011320%20CDMX" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Ver Ubicación</a>
+    </div>
+
+    <div class="loc-block">
+      <div class="anim-element anim-fade-up delay-1 info-title sparkle-container">Recepción · 8:30 p.m.
+        <div class="sparkle" style="top:-8px;right:-25px"></div>
+      </div>
+      <div class="anim-element anim-fade-up delay-2 info-data">Salones Palazzios Videmar</div>
+      <div class="anim-element anim-fade-up delay-3 addr">Manuel González 71, Ex Hipódromo de Peralvillo, Cuauhtémoc, 06220 Ciudad de México, CDMX</div>
+      <div class="anim-element anim-zoom delay-4 map-box">
+        <iframe src="https://maps.google.com/maps?q=Salones%20Palazzios%20Videmar%2C%20Manuel%20Gonz%C3%A1lez%2071%2C%20Ex%20Hip%C3%B3dromo%20de%20Peralvillo%2C%20Cuauht%C3%A9moc%2C%2006220%20CDMX&output=embed" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Salones%20Palazzios%20Videmar%2C%20Manuel%20Gonz%C3%A1lez%2071%2C%20Ex%20Hip%C3%B3dromo%20de%20Peralvillo%2C%20Cuauht%C3%A9moc%2C%2006220%20CDMX" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Ver Ubicación</a>
+    </div>
+  </section>
+
+  <!-- Dress Code -->
+  <section class="section-block bg-black">
+    <svg class="section-icon anim-element anim-zoom delay-1" viewBox="0 0 24 24"><path d="M9 3l3 2 3-2 4 3-2 3-2-1v11H8V8L6 9 4 6z" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="anim-element anim-fade-up delay-1 info-title sparkle-container">Dress Code
+      <div class="sparkle" style="top:-10px;right:-20px"></div>
+    </div>
+    <div class="anim-element anim-fade-up delay-2 info-data" style="font-family:'Cinzel',serif;font-size:36px;margin:25px 0;letter-spacing:5px">FORMAL DE ETIQUETA</div>
+    <p class="anim-element anim-fade-up delay-3 body-serif" style="font-size:21px;margin-top:20px">Se solicita amablemente asistir de vestimenta formal.</p>
+    <p class="anim-element anim-fade-up delay-4 body-serif" style="color:#B9AACB;font-size:16px;margin-top:15px;font-family:'Montserrat',sans-serif;font-style:normal">(Favor de evitar el color magenta / fucsia)</p>
+  </section>
+
+  <!-- Playlist -->
+  <section class="section-block bg-pearl">
+    <svg class="section-icon anim-element anim-zoom delay-1" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+    <div class="anim-element anim-fade-up delay-1 info-title sparkle-container">Música
+      <div class="sparkle" style="top:-10px;right:-15px"></div>
+    </div>
+    <div class="anim-element anim-fade-up delay-2 info-data" style="font-size:34px">Nuestra Playlist</div>
+    <p class="anim-element anim-fade-up delay-3 body-serif" style="margin:20px auto 40px;font-size:20px">Ayúdame a crear el ambiente perfecto agregando tus canciones favoritas para la pista de baile.</p>
+    <div class="anim-element anim-zoom delay-4" style="width:100%;max-width:480px;position:relative;z-index:2">
+      <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/5GQiz3eF8yL7ezAdFPTUXm?utm_source=generator&si=6a0dc031a891463d" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <a href="https://open.spotify.com/playlist/5GQiz3eF8yL7ezAdFPTUXm?si=99d4e1b793e04561&pt=d21bec04020fab1e6e8f8026cedc298e" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Agregar Canciones</a>
+  </section>
+
+  <!-- Galería en vivo -->
+  <section class="section-block bg-navy">
+    <svg class="section-icon anim-element anim-zoom delay-1" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="1.5"/><path d="M8 6l1.5-2.5h5L16 6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <div class="anim-element anim-fade-up delay-1 info-title sparkle-container">Momentos
+      <div class="sparkle" style="top:-5px;left:-20px"></div>
+    </div>
+    <div class="anim-element anim-fade-up delay-2 info-data" style="font-size:34px">Galería en Vivo</div>
+    <p class="anim-element anim-fade-up delay-3 body-serif" style="margin:25px auto;font-size:20px">
+      Captura la magia de esta noche. Comparte todas las fotos y videos que tomes directamente en nuestro álbum digital.<br><br>
+      <span style="font-size:14px;font-family:'Montserrat',sans-serif;font-style:normal;font-weight:500;color:var(--soft)">Te sugerimos tener instalada la app de <strong>Google Drive</strong> para subir tus archivos fácilmente.</span>
+    </p>
+    <a href="https://drive.google.com/drive/folders/1dq_gYpsd0RfJ6pPAciWkimo7Cb8TfNSf?usp=sharing" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Subir mis Fotos</a>
+  </section>
+
+  <!-- Regalos -->
+  <section class="section-block bg-pearl">
+    <svg class="section-icon anim-element anim-zoom delay-1" viewBox="0 0 24 24"><path d="M20 12v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9M12 22V7M12 7H7.5a2.5 2.5 0 010-5C9.6 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C14.4 2 12 7 12 7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="anim-element anim-fade-up delay-1 info-title sparkle-container">Mesa de Regalos
+      <div class="sparkle" style="top:-10px;right:-15px"></div>
+    </div>
+    <div class="anim-element anim-fade-up delay-2 info-data" style="font-size:34px">Lluvia de Sobres</div>
+    <p class="anim-element anim-fade-up delay-3 body-serif" style="margin:20px auto 0;font-size:20px">Tu presencia es mi mayor regalo, pero si deseas tener un detalle conmigo, habrá una lluvia de sobres.</p>
+  </section>
+
+  <!-- RSVP -->
+  <section class="section-block bg-pearl" style="padding-top:50px">
+    <div id="pases-section" style="display:none;width:100%;margin-bottom:50px">
+      <div class="anim-element anim-fade-up delay-1 info-title sparkle-container">Acceso al Evento
+        <div class="sparkle" style="top:-10px;right:-15px"></div>
+      </div>
+      <div class="anim-element anim-zoom delay-2 ticket-card">
+        <div class="tag-line" style="margin-bottom:20px">Boleto Especial</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--deep);font-style:italic;margin-bottom:15px;font-weight:500;line-height:1.2">Invitado Especial</div>
+        <div class="body-serif" style="font-size:19px;margin:0 auto 15px">Pases Asignados</div>
+        <div id="ticket-count" style="font-family:'Cinzel',serif;font-size:60px;font-weight:500;color:var(--text-dark);line-height:1">0</div>
+        <div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:2px;color:var(--text-muted);margin-top:35px">Muestra esta pantalla al llegar</div>
+      </div>
+    </div>
+
+    <svg class="section-icon anim-element anim-zoom delay-1" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 6l9 7 9-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="anim-element anim-fade-up delay-1 info-title sparkle-container">RSVP
+      <div class="sparkle" style="top:-5px;left:-20px"></div>
+    </div>
+    <div class="anim-element anim-fade-up delay-2 info-data" style="font-size:34px">Confirmar Asistencia</div>
+    <p class="anim-element anim-fade-up delay-3 body-serif" style="margin:15px auto 40px;font-size:20px">Agradeceremos tu confirmación lo antes posible.</p>
+
+    <div class="anim-element anim-fade-up delay-4 form-group"><input type="text" id="rsvp-name" class="input-line" placeholder="Tu nombre y apellido"></div>
+    <div class="anim-element anim-fade-up delay-4 form-group">
+      <select id="rsvp-status" class="input-line">
+        <option value="" disabled selected>¿Nos acompañarás?</option>
+        <option value="yes">Con gusto asistiré</option>
+        <option value="no">No me será posible asistir</option>
+      </select>
+    </div>
+    <div class="anim-element anim-fade-up delay-4 form-group">
+      <select id="rsvp-guests" class="input-line" style="display:none"><option value="" disabled selected>¿Cuántas personas asisten?</option></select>
+    </div>
+    <button onclick="sendRSVP()" class="anim-element anim-fade-up delay-4 btn-solid" style="margin-bottom:70px">Confirmar por WhatsApp</button>
+
+    <svg class="section-icon anim-element anim-zoom delay-1" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C0.3 8.4 2 4.8 5.4 4.2 7.6 3.8 9.8 5 12 7.8 14.2 5 16.4 3.8 18.6 4.2 22 4.8 23.7 8.4 22 11.8 19.5 16.4 12 21 12 21z" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="anim-element anim-fade-up delay-1 info-title sparkle-container">Mensajes
+      <div class="sparkle" style="top:-10px;right:-20px"></div>
+    </div>
+    <div class="anim-element anim-fade-up delay-2 info-data" style="font-size:34px">Muro de los Deseos</div>
+    <div class="anim-element anim-fade-up delay-3 form-group" style="margin-top:30px"><input type="text" id="wish-name" class="input-line" placeholder="De parte de..."></div>
+    <div class="anim-element anim-fade-up delay-4 form-group"><textarea id="wish-message" class="input-line" placeholder="Deja un lindo mensaje para María José..."></textarea></div>
+    <button onclick="sendWish()" class="anim-element anim-fade-up delay-4 btn-solid" style="margin-bottom:70px">Enviar Mensaje</button>
+
+    <div class="anim-element anim-fade-up delay-4" style="margin:20px 0;font-family:'Pinyon Script',cursive;font-size:55px;color:var(--rose);line-height:1">Con amor, María José</div>
+  </section>
+</main>
+
+<footer class="invytia-footer">
+  <div class="invytia-footer-text">Invytia Premium Concierge</div>
+</footer>
+
+<script>
+let isMusicPlaying=false;
+const bgMusic=document.getElementById('bg-music');
+const playIcon=document.getElementById('music-icon-play');
+const pauseIcon=document.getElementById('music-icon-pause');
+function setIcons(p){playIcon.style.display=p?'none':'block';pauseIcon.style.display=p?'block':'none'}
+function toggleMusic(){
+  if(isMusicPlaying){bgMusic.pause()}else{bgMusic.play().catch(()=>{})}
+  isMusicPlaying=!isMusicPlaying;setIcons(isMusicPlaying);
+}
+function openEnvelope(){
+  document.querySelector('.envelope-wrapper').classList.add('open');
+  setTimeout(()=>{
+    document.getElementById('envelope-screen').classList.add('fade-out');
+    document.body.classList.add('content-active');
+    bgMusic.play().then(()=>{isMusicPlaying=true;setIcons(true)}).catch(()=>{isMusicPlaying=false;setIcons(false)});
+  },1000);
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const obs=new IntersectionObserver((entries,o)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');o.unobserve(e.target)}});
+  },{threshold:.15});
+  document.querySelectorAll('.anim-element').forEach(el=>obs.observe(el));
+});
+
+(function(){
+  const c=document.getElementById('global-sparkles');
+  for(let i=0;i<22;i++){
+    const s=document.createElement('div');s.className='float-sparkle';
+    s.style.left=Math.random()*100+'vw';
+    const sz=6+Math.random()*12;s.style.width=sz+'px';s.style.height=sz+'px';
+    const d=9+Math.random()*10;s.style.animationDuration=d+'s';s.style.animationDelay=(Math.random()*d)+'s';
+    c.appendChild(s);
+  }
+})();
+
+(function(){
+  const target=new Date("2027-01-22T19:00:00-06:00").getTime();
+  const ids=['cd-days','cd-hours','cd-minutes','cd-seconds'].map(i=>document.getElementById(i));
+  const pad=n=>String(n).padStart(2,'0');
+  function tick(){
+    const d=target-Date.now();
+    if(d<=0){ids.forEach(e=>e.textContent='00');return}
+    const v=[Math.floor(d/864e5),Math.floor(d%864e5/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)];
+    const sc=ids[3];if(sc.textContent!==pad(v[3])){sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop')}ids.forEach((e,i)=>e.textContent=pad(v[i]));
+  }
+  tick();setInterval(tick,1000);
+})();
+
+// Pases (?p=)
+const urlParams=new URLSearchParams(window.location.search);
+let pasesAsignados=parseInt(urlParams.get('p'))||parseInt(urlParams.get('pases'))||0;
+const telefonoWhatsApp="525533125214";
+if(pasesAsignados>0){
+  document.getElementById('pases-section').style.display='block';
+  document.getElementById('ticket-count').innerText=pasesAsignados;
+}else{pasesAsignados=10}
+
+const rsvpStatus=document.getElementById("rsvp-status");
+const rsvpGuests=document.getElementById("rsvp-guests");
+rsvpStatus.addEventListener('change',e=>{
+  if(e.target.value==='yes'){
+    rsvpGuests.style.display='block';
+    let h='<option value="" disabled selected>¿Cuántas personas asisten?</option>';
+    for(let i=1;i<=pasesAsignados;i++)h+=`<option value="${i}">${i} persona${i>1?'s':''}</option>`;
+    rsvpGuests.innerHTML=h;
+  }else{rsvpGuests.style.display='none';rsvpGuests.value=""}
+});
+
+function sendRSVP(){
+  const name=document.getElementById("rsvp-name").value.trim();
+  const status=rsvpStatus.value,guests=rsvpGuests.value;
+  if(name===""||status===""){alert("Por favor, ingresa tu nombre y selecciona una opción.");return}
+  if(status==="yes"&&guests===""){alert("Por favor, indica cuántas personas asistirán.");return}
+  const msg=status==="yes"
+    ?`¡Hola! Soy ${name}. Sí, confirmo con gusto mi asistencia a los XV años de María José. Seremos ${guests} persona(s) en total.`
+    :`¡Hola! Soy ${name}. Lamentablemente no me será posible asistir a los XV años de María José. Agradezco mucho la invitación.`;
+  window.open(`https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function sendWish(){
+  const name=document.getElementById("wish-name").value.trim();
+  const wish=document.getElementById("wish-message").value.trim();
+  if(name===""||wish===""){alert("Por favor, ingresa tu nombre y tu mensaje.");return}
+  const msg=`Hola María José, soy ${name}. Te envío este mensaje con mucho cariño:\n\n"${wish}"`;
+  window.open(`https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+// Pétalos
+(function(){const c=document.getElementById('petals');if(!c)return;
+for(let i=0;i<18;i++){const p=document.createElement('i');p.className='petal';const z=10+Math.random()*14;
+p.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z*1.3}px;animation-duration:${8+Math.random()*8}s;animation-delay:${-Math.random()*14}s;--dx:${Math.random()*160-80}px;opacity:${.55+Math.random()*.4}`;c.appendChild(p)}})();
+
+// Progreso + parallax del XV
+const bar=document.getElementById('progress'),wm=document.querySelector('.xv-watermark');
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;
+bar.style.width=(h>0?scrollY/h*100:0)+'%';
+if(wm&&scrollY<innerHeight*1.5)wm.style.setProperty('--py',scrollY*.3+'px')},{passive:true});
+
+// Destellos al tocar
+function burst(x,y){for(let i=0;i<9;i++){const s=document.createElement('div');s.className='float-sparkle';
+s.style.cssText=`position:fixed;left:${x}px;top:${y}px;bottom:auto;width:12px;height:12px;animation:none;opacity:1;z-index:3000;pointer-events:none`;
+document.body.appendChild(s);const a=Math.PI*2*i/9,d=40+Math.random()*40;
+s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(.2) rotate(180deg)`,opacity:0}],{duration:700,easing:'ease-out'}).onfinish=()=>s.remove()}}
+document.addEventListener('pointerdown',e=>burst(e.clientX,e.clientY));
+</script>
+</body>
+</html>
